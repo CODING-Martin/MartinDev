@@ -2,11 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { Toggle } from './ui/toggle';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [theme, setTheme] = useState('dark');
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,16 +43,30 @@ const Header = () => {
   };
 
   const navLinks = [
-    { name: 'Acerca de mí', href: '#about' },
+    { name: 'Acerca de mí', href: '/acerca-de' },
     { name: 'Servicios', href: '#services' },
     { name: 'Contacto', href: '#contact' },
   ];
 
-  const scrollToSection = (id) => {
+  const handleNavClick = (href) => {
     setIsMobileMenuOpen(false);
-    const element = document.querySelector(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    
+    if (href.startsWith('/')) {
+      navigate(href);
+      window.scrollTo(0, 0);
+    } else {
+      // If we are not on the homepage, first navigate to homepage then scroll
+      if (location.pathname !== '/') {
+        navigate('/');
+        // We need a slight delay to allow the page to render before scrolling
+        setTimeout(() => {
+          const element = document.querySelector(href);
+          if (element) element.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      } else {
+        const element = document.querySelector(href);
+        if (element) element.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
@@ -65,7 +82,7 @@ const Header = () => {
         <motion.div 
           className="text-2xl md:text-3xl font-black tracking-tighter text-foreground cursor-pointer"
           whileHover={{ scale: 1.05 }}
-          onClick={() => scrollToSection('#hero')}
+          onClick={() => handleNavClick('/')}
         >
           MARTÍN<span className="text-foreground">DEV</span>
         </motion.div>
@@ -75,7 +92,7 @@ const Header = () => {
           {navLinks.map((link) => (
             <motion.button
               key={link.name}
-              onClick={() => scrollToSection(link.href)}
+              onClick={() => handleNavClick(link.href)}
               className="text-sm font-bold text-foreground hover:opacity-80 transition-opacity uppercase tracking-wide"
               whileHover={{ y: -2 }}
             >
@@ -151,7 +168,7 @@ const Header = () => {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  onClick={() => scrollToSection(link.href)}
+                  onClick={() => handleNavClick(link.href)}
                   className="text-lg font-bold text-foreground hover:opacity-80 text-left"
                 >
                   {link.name}

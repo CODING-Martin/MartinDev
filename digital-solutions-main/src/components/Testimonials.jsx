@@ -91,7 +91,6 @@ const Testimonials = () => {
                 
                 <div>
                   <h4 className="text-xl font-bold text-foreground">{testimonials[current].name}</h4>
-                  <p className="text-muted-foreground">{testimonials[current].role} en {testimonials[current].company}</p>
                 </div>
               </motion.div>
             </AnimatePresence>

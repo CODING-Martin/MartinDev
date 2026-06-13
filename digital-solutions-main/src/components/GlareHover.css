@@ -6,8 +6,8 @@
   border: 1px solid var(--gh-border);
   overflow: hidden;
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
 }
 
 .glare-hover::before {

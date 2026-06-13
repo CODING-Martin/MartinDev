@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Send, Loader2, Linkedin, Github } from 'lucide-react';
+import { Mail, Send, Loader2, Instagram, Github } from 'lucide-react';
 import { fadeInUp, slideInLeft, slideInRight } from '../config/animations';
 
 const Contact = () => {
@@ -38,55 +38,53 @@ const Contact = () => {
   return (
     <section id="contact" className="section-padding bg-background border-t border-border/5">
       <div className="container-custom">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
           {/* Contact Info */}
           <motion.div
             variants={slideInLeft}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
+            className="flex flex-col justify-center"
           >
-            <h2 className="text-4xl md:text-5xl font-black mb-6 text-foreground">Hablemos de tu próximo proyecto</h2>
-            <p className="text-muted-foreground mb-10 text-lg leading-relaxed">
-              Estoy listo para colaborar con tu equipo. Completa el formulario y me pondré en contacto contigo a la brevedad para discutir cómo puedo ayudar a tu agencia.
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black mb-6 text-zinc-900 dark:text-white tracking-tight">Hablemos de tu próximo proyecto</h2>
+            <p className="text-muted-foreground mb-12 text-base md:text-lg leading-relaxed text-balance">
+              Estoy listo para colaborar con tu equipo. Completa el formulario y me pondré en contacto contigo a la brevedad para discutir cómo puedo ayudar a tu negocio a escalar.
             </p>
 
-            <div className="space-y-8">
-              <div className="flex items-start gap-4">
-                <div className="p-4 bg-blue-500/10 rounded-xl text-foreground">
-                  <Mail size={24} />
+            <div className="space-y-4">
+              {/* Email Card */}
+              <a href="mailto:hola@digitalsolutions.com" className="group flex items-center gap-5 p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-black/5 dark:border-white/5 hover:bg-white dark:hover:bg-zinc-900/80 hover:border-red-200 dark:hover:border-red-900/50 hover:shadow-xl hover:shadow-red-500/10 transition-all duration-500">
+                <div className="flex-shrink-0 w-12 h-12 md:w-14 md:h-14 bg-zinc-100 dark:bg-zinc-800 group-hover:bg-red-500 rounded-xl flex items-center justify-center group-hover:scale-110 transition-all duration-500 shadow-sm group-hover:shadow-red-500/30">
+                  <Mail className="w-5 h-5 md:w-6 md:h-6 text-zinc-600 dark:text-zinc-400 group-hover:text-white transition-colors duration-500" />
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold text-foreground mb-1">Email</h4>
-                  <a href="mailto:hola@digitalsolutions.com" className="text-muted-foreground hover:text-foreground transition-colors">
-                    hola@digitalsolutions.com
-                  </a>
+                  <h4 className="text-base font-bold text-zinc-900 dark:text-white mb-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">Email</h4>
+                  <p className="text-zinc-500 dark:text-zinc-400 text-sm font-medium">hola@digitalsolutions.com</p>
                 </div>
-              </div>
+              </a>
 
-              <div className="flex items-start gap-4">
-                <div className="p-4 bg-blue-500/10 rounded-xl text-foreground">
-                  <Linkedin size={24} />
+              {/* Instagram Card */}
+              <a href="https://instagram.com/digitalsolutions" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-5 p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-black/5 dark:border-white/5 hover:bg-white dark:hover:bg-zinc-900/80 hover:border-pink-200 dark:hover:border-pink-900/50 hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-500">
+                <div className="flex-shrink-0 w-12 h-12 md:w-14 md:h-14 bg-zinc-100 dark:bg-zinc-800 group-hover:bg-gradient-to-tr group-hover:from-yellow-400 group-hover:via-pink-500 group-hover:to-purple-600 rounded-xl flex items-center justify-center group-hover:scale-110 transition-all duration-500 shadow-sm group-hover:shadow-pink-500/30">
+                  <Instagram className="w-5 h-5 md:w-6 md:h-6 text-zinc-600 dark:text-zinc-400 group-hover:text-white transition-colors duration-500" />
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold text-foreground mb-1">LinkedIn</h4>
-                  <a href="https://linkedin.com/in/martin" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                    linkedin.com/in/martin
-                  </a>
+                  <h4 className="text-base font-bold text-zinc-900 dark:text-white mb-1 group-hover:bg-clip-text group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-purple-500 group-hover:to-pink-500 transition-all duration-500">Instagram</h4>
+                  <p className="text-zinc-500 dark:text-zinc-400 text-sm font-medium">@digitalsolutions</p>
                 </div>
-              </div>
+              </a>
 
-              <div className="flex items-start gap-4">
-                <div className="p-4 bg-gray-500/10 rounded-xl text-muted-foreground">
-                  <Github size={24} />
+              {/* GitHub Card */}
+              <a href="https://github.com/martin" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-5 p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-black/5 dark:border-white/5 hover:bg-white dark:hover:bg-zinc-900/80 hover:border-zinc-300 dark:hover:border-zinc-600 hover:shadow-xl transition-all duration-500">
+                <div className="flex-shrink-0 w-12 h-12 md:w-14 md:h-14 bg-zinc-100 dark:bg-zinc-800 group-hover:bg-zinc-900 dark:group-hover:bg-white rounded-xl flex items-center justify-center group-hover:scale-110 transition-all duration-500 shadow-sm">
+                  <Github className="w-5 h-5 md:w-6 md:h-6 text-zinc-600 dark:text-zinc-400 group-hover:text-white dark:group-hover:text-zinc-900 transition-colors duration-500" />
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold text-foreground mb-1">GitHub</h4>
-                  <a href="https://github.com/martin" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                    github.com/martin
-                  </a>
+                  <h4 className="text-base font-bold text-zinc-900 dark:text-white mb-1 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">GitHub</h4>
+                  <p className="text-zinc-500 dark:text-zinc-400 text-sm font-medium">github.com/martin</p>
                 </div>
-              </div>
+              </a>
             </div>
           </motion.div>
 

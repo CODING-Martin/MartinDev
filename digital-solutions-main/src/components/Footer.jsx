@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Facebook, Instagram, Heart } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 // X (Twitter) icon component
 const XIcon = ({ size = 18 }) => (
@@ -49,11 +50,22 @@ const Footer = () => {
           <div>
             <h4 className="text-foreground font-bold text-lg mb-6">Enlaces Rápidos</h4>
             <ul className="space-y-4 text-muted-foreground">
-              {['Servicios', 'Testimonios', 'Contacto'].map((item) => (
-                <li key={item}>
-                  <a href={`#${item.toLowerCase()}`} className="hover:text-foreground transition-colors">
-                    {item}
-                  </a>
+              {[
+                { name: 'Acerca de mí', href: '/acerca-de', isExternal: true },
+                { name: 'Servicios', href: '#services', isExternal: false },
+                { name: 'Testimonios', href: '#testimonials', isExternal: false },
+                { name: 'Contacto', href: '#contact', isExternal: false }
+              ].map((link) => (
+                <li key={link.name}>
+                  {link.isExternal ? (
+                    <Link to={link.href} className="hover:text-foreground transition-colors" onClick={() => window.scrollTo(0,0)}>
+                      {link.name}
+                    </Link>
+                  ) : (
+                    <a href={link.href} className="hover:text-foreground transition-colors">
+                      {link.name}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

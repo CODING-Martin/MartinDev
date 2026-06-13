@@ -24,8 +24,8 @@ module.exports = {
 					300: '#cbd5e1',
 					400: '#94a3b8',
 					500: '#cbd5e1', // almost grayish / ivory base
-					600: '#cbd5e1', // main button color
-					700: '#94a3b8', // hover button color
+					600: 'var(--btn-bg)', // dynamic background depending on dark/light mode
+					700: 'var(--btn-hover)', // dynamic hover depending on dark/light mode
 					800: '#64748b',
 					900: '#475569',
 				},

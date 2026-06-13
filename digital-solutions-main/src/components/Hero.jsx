@@ -21,32 +21,31 @@ const Hero = () => {
           <motion.div variants={fadeInUp} className="inline-block mb-4 px-4 py-1.5 rounded-full border border-border/20 bg-foreground/5 backdrop-blur-sm">
             <span className="text-foreground font-semibold tracking-wider text-sm uppercase">Innovación Digital</span>
           </motion.div>
-          
+
           <BlurFade delay={0.25} inView>
             <h1 className="font-semibold text-5xl md:text-7xl whitespace-pre-wrap text-foreground leading-tight mb-6">
               <span className="italic text-4xl md:text-6xl font-thin text-muted-foreground">
-                Designs That Speak <br />
+                Diseño Estratégico. <br />
               </span>
-              Louder Than Words
+              Desarrollo Impecable.
             </h1>
           </BlurFade>
 
-          <motion.p 
+          <motion.p
             variants={fadeInUp}
             className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed"
           >
-            We craft stunning visuals and user-friendly experiences that <br className="hidden md:block" />
-            help your brand stand out and connect with your audience.
+            Desarrollamos soluciones web a medida para proyectos que no pueden permitirse fallar. <br className="hidden md:block" />
           </motion.p>
 
-          <motion.div 
+          <motion.div
             variants={fadeInUp}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
             <motion.button
               whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(59, 130, 246, 0.5)" }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => document.getElementById('contact').scrollIntoView({behavior: 'smooth'})}
+              onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}
               className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-foreground rounded-full font-bold text-lg flex items-center gap-2 transition-all shadow-lg shadow-blue-900/50"
             >
               Hablemos de tu Proyecto <ArrowRight size={20} />
@@ -56,7 +55,7 @@ const Hero = () => {
       </div>
 
       {/* Scroll Indicator */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, y: [0, 10, 0] }}
         transition={{ delay: 2, duration: 2, repeat: Infinity }}
